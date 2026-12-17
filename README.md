@@ -38,8 +38,8 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-export DATABASE_URL="postgresql://user:password@localhost:5432/auth_db"
-export SECRET_KEY="use-a-long-random-secret-here"
+export DATABASE_URL
+export SECRET_KEY
 
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
