@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A focused identity and access desk for the Git Project API." />
+    <title>gitproject — Identity, without the noise.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="/" aria-label="gitproject home"><span class="mark"><i></i><i></i><i></i></span><span>gitproject</span></a>
+        <span class="status-chip"><span class="status-dot"></span>auth service online</span>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span>01</span> IDENTITY &amp; ACCESS</p>
+            <h1 id="hero-title">Identity,<br /><em>without</em> the noise.</h1>
+            <p class="hero-lede">A calm, dependable home for your account. Register, sign in, and manage authenticated users through a focused workspace built on the Git Project API.</p>
+            <div class="signal-line" aria-hidden="true"><span></span></div>
+            <p class="hero-meta">JWT sessions <b>·</b> persistent storage <b>·</b> protected routes</p>
+          </div>
+
+          <div class="panel auth-panel" id="auth-panel">
+            <div class="panel-kicker"><span id="form-mode-label">ACCOUNT ACCESS</span><span class="mono">/ 02</span></div>
+            <h2 id="form-title">Sign in to continue.</h2>
+            <p class="panel-subtitle" id="form-subtitle">Use your email and password to open the workspace.</p>
+            <div class="notice" id="notice" role="status" aria-live="polite"></div>
+            <form id="auth-form">
+              <label class="field" id="username-field" hidden>
+                <span>Username</span>
+                <input id="username" name="username" autocomplete="username" maxlength="20" />
+              </label>
+              <label class="field">
+                <span>Email address</span>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+              </label>
+              <label class="field">
+                <span>Password</span>
+                <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required />
+              </label>
+              <button class="primary-button" type="submit"><span id="submit-label">Open workspace</span><span aria-hidden="true">↗</span></button>
+            </form>
+            <button class="text-button" id="toggle-mode" type="button">Need an account? <strong>Create one</strong></button>
+          </div>
+        </section>
+
+        <section class="workspace panel" id="workspace" hidden>
+          <div class="workspace-head">
+            <div><p class="eyebrow"><span>03</span> PROTECTED WORKSPACE</p><h2 id="workspace-title">Your session is active.</h2><p class="panel-subtitle">Authenticated users in the shared project database.</p></div>
+            <button class="outline-button" id="logout" type="button">Sign out <span>↗</span></button>
+          </div>
+          <div class="workspace-bar"><span class="mono" id="user-count">0 USERS</span><span class="mono">GET /users</span></div>
+          <div class="user-list" id="user-list"></div>
+        </section>
+      </main>
+
+      <footer class="footer"><span>GIT PROJECT AUTH API</span><span class="mono">BUILD 01 · HTTPS READY</span></footer>
+    </div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
