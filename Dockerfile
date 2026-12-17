@@ -1,18 +1,17 @@
-FROM node:20-bookworm-slim
+FROM python:3.12-slim
 
 WORKDIR /app
 
-COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
 
-COPY server.js openapi.js architecture.md requirements.md ./
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app ./app
 COPY migrations ./migrations
-COPY public ./public
-COPY assets ./assets
-COPY app.config.ts ./
+COPY README.md architecture.md requirements.md ./
 
-ENV NODE_ENV=production
-ENV PORT=3000
-EXPOSE 3000
+EXPOSE 8000
 
-CMD ["node", "server.js"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

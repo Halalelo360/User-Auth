@@ -1,21 +1,22 @@
 # Requirements
 
-## Product
+## Runtime
 
-Turn the Git Project authentication API into a permanent, publicly reachable web application with a browser interface and a compatible JSON API.
+- Python 3.12+
+- FastAPI and Uvicorn
+- PostgreSQL database
+- SQLAlchemy
+- JWT signing secret
 
-## Required behavior
+## Configuration
 
-- Register users with username, email, and password validation.
-- Authenticate users with email/password login and issue JWT access tokens.
-- Protect user-management operations so only authenticated users can list, retrieve, or delete users.
-- Persist users in the managed PostgreSQL-compatible database.
-- Keep the original API endpoint names available for compatibility: `/register`, `/login`, `/users`, `/user/:id`, and `/delete/:id`.
-- Expose an unauthenticated health endpoint for deployment readiness.
-- Do not require external connectors or third-party hosted services.
+Set these server-side environment variables before starting the API:
 
-## Delivery
+```bash
+DATABASE_URL="postgresql://user:password@localhost:5432/auth_db"
+SECRET_KEY="use-a-long-random-secret-here"
+```
 
-- Publish through managed permanent hosting with a stable HTTPS URL.
-- Keep application secrets in managed server-side secret storage.
-- Keep the GitHub source repository unchanged; the managed project is the permanent hosted version.
+## API behavior
+
+The API provides registration, email/password login, JWT bearer authentication, and protected user listing, retrieval, and deletion. Swagger UI is available at `/docs` and the OpenAPI document at `/openapi.json`.
