@@ -1,8 +1,8 @@
 # FastAPI Auth API
 
-This project is a authentication API built with FastAPI.
+This project is a small authentication API built with FastAPI.
 
-It lets a user create an account, log in, receive a JWT access token and use that token to access protected user routes.I used PostgreSQL for storage through SQLAlchemy and passwords are hashed before they are saved.
+It lets a user create an account, log in, receive a JWT access token, and use that token to access protected user routes. PostgreSQL is used for storage through SQLAlchemy, and passwords are hashed before they are saved.
 
 ## API routes
 
@@ -22,7 +22,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Set `DATABASE_URL` and `SECRET_KEY` in your environment. 
+Set `DATABASE_URL` and `SECRET_KEY` in your environment. Do not commit real database credentials or secret keys to the repository.
 
 ```bash
 export DATABASE_URL
