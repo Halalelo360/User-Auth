@@ -1,57 +1,48 @@
 # FastAPI Auth API
 
-I built this project to create a simple authentication API with FastAPI. Users can register, log in, receive a JWT token, and use that token to access protected user routes.
+This project is a small authentication API built with FastAPI.
 
-The project uses PostgreSQL for storing users. Passwords are hashed before they are saved, and the user-management routes require authentication.
+It lets a user create an account, log in, receive a JWT access token, and use that token to access protected user routes. PostgreSQL is used for storage through SQLAlchemy, and passwords are hashed before they are saved.
 
-## Live documentation
+## API routes
 
-[Open the Swagger docs](https://gitproject-86gyrsbr.manus.space/docs)
+- `POST /register` creates a user.
+- `POST /login` checks the login details and returns a JWT token.
+- `GET /users` returns all users. This route requires a token.
+- `GET /user/{user_id}` returns one user. This route requires a token.
+- `DELETE /delete/{user_id}` deletes a user. This route requires a token.
 
-The OpenAPI file is available [here](https://gitproject-86gyrsbr.manus.space/openapi.json).
+## Running locally
 
-The API paths are:
-
-- `POST /register`
-- `POST /login`
-- `GET /users`
-- `GET /user/{user_id}`
-- `DELETE /delete/{user_id}`
-
-The `/users`, `/user/{user_id}`, and `/delete/{user_id}` routes are protected with a JWT bearer token.
-
-## What I used
-
-- FastAPI
-- PostgreSQL
-- SQLAlchemy
-- JWT
-- Passlib and bcrypt
-- Uvicorn
-
-## Running it locally
-
-From the project folder, I used:
+Create and activate a virtual environment, then install the dependencies:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+```
 
+Set `DATABASE_URL` and `SECRET_KEY` in your environment. Do not commit real database credentials or secret keys to the repository.
+
+```bash
 export DATABASE_URL
 export SECRET_KEY
+```
 
+Start the API with:
+
+```bash
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-After starting the app, the Swagger page is at:
+The local Swagger documentation is available at:
 
-[http://localhost:8000/docs](http://localhost:8000/docs)
+```text
+http://localhost:8000/docs
+```
 
-## My deployment experience
+The deployed documentation is available at:
 
-Deploying it was harder than running it locally. The old Replit link stopped working, and I had to figure out how to pass the database URL and secret key to the hosted app.
-
-While testing the protected routes, I found that `get_current_user()` was not returning the database session, the token URL was wrong, `email-validator` was missing, and the Uvicorn command in the README pointed to the wrong file.
-
-I fixed those issues, added Swagger docs and database migrations, and deployed the same API paths on permanent hosting.
+```text
+https://gitproject-86gyrsbr.manus.space/docs
+```
