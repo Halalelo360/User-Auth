@@ -14,3 +14,4 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
     user = db.get(Users, int(user_id))
     if user is None:
         raise HTTPException(status_code=401,detail="could not validate cridentials")
+    return db

@@ -26,7 +26,7 @@ def user_register(user:UserRegister, db: Session = Depends(get_db)):
         db.rollback()
         raise HTTPException(status_code=409, detail="email or username already exist")
     db.refresh(new_user)
-    return{"message:","new user created"}
+    return {"message": "new user created"}
 
 @app.get("/users", response_model=list[UserOut])
 def get_users(db: Session = Depends(get_current_user)):
@@ -55,4 +55,4 @@ def delete_user(user_id: int, db:Session = Depends(get_current_user)):
         raise HTTPException(status_code=404, detail="user is dosent exist")
     db.delete(user)
     db.commit()
-    return{"message:" "user deleted"}
+    return {"message": "user deleted"}
