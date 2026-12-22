@@ -1,23 +1,26 @@
 import os
 
-os.environ.setdefault("DATABASE_URL", "sqlite:///./test.db")
+TEST_DATABASE_URL = os.getenv("TEST_DATABASE_URL")
+if not TEST_DATABASE_URL:
+    raise RuntimeError(
+        "Set TEST_DATABASE_URL to a disposable PostgreSQL database before running tests"
+    )
+if not TEST_DATABASE_URL.startswith(("postgresql://", "postgresql+")):
+    raise RuntimeError("TEST_DATABASE_URL must use PostgreSQL")
+
+os.environ["DATABASE_URL"] = TEST_DATABASE_URL
 os.environ.setdefault("SECRET_KEY", "test-secret-key")
 
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from sqlalchemy.pool import StaticPool
 
 from app.database import Base, get_db
 from app.main import app
 from app.models import Users
 
 
-test_engine = create_engine(
-    "sqlite://",
-    connect_args={"check_same_thread": False},
-    poolclass=StaticPool,
-)
+test_engine = create_engine(TEST_DATABASE_URL)
 TestingSessionLocal = sessionmaker(bind=test_engine)
 
 

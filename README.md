@@ -41,6 +41,16 @@ The local Swagger documentation is available at:
 http://localhost:8000/docs
 ```
 
+## Running tests
+
+Tests use PostgreSQL and create/drop the application's tables, so set
+`TEST_DATABASE_URL` to a separate disposable test database before running them:
+
+```bash
+export TEST_DATABASE_URL="postgresql://user:password@localhost:5432/user_auth_test"
+pytest
+```
+
 The deployed documentation is available at:
 
 ```text
